@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUMBUH — Pelacak Kebiasaan (Python di Browser)</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- PyScript: Python berjalan langsung di browser via WebAssembly -->
+<link rel="stylesheet" href="https://pyscript.net/releases/2024.11.1/core.css">
+<script type="module" src="https://pyscript.net/releases/2024.11.1/core.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__mark">🌱 TUMBUH</div>
+    <div class="topbar__status" id="pyStatus">
+      <span class="topbar__statusDot"></span>
+      Menyemai interpreter Python…
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="intro">
+      <h1 class="intro__title">Taman kebiasaanmu</h1>
+      <p class="intro__sub">Centang setiap hari kamu konsisten. Tanamanmu tumbuh seiring streak bertambah 🌿</p>
+    </section>
+
+    <!-- form tambah habit baru -->
+    <form class="add-form" id="addForm">
+      <input
+        type="text"
+        id="habitInput"
+        class="add-form__input"
+        placeholder="Kebiasaan baru… misal: Minum 2L air"
+        maxlength="40"
+      >
+      <select id="habitEmoji" class="add-form__select">
+        <option value="💧">💧 Air</option>
+        <option value="📖">📖 Baca</option>
+        <option value="🏃">🏃 Olahraga</option>
+        <option value="🧘">🧘 Meditasi</option>
+        <option value="✍️">✍️ Menulis</option>
+        <option value="🥗">🥗 Makan sehat</option>
+        <option value="😴">😴 Tidur cukup</option>
+        <option value="🌱">🌱 Lainnya</option>
+      </select>
+      <button type="submit" class="add-form__btn">Tanam +</button>
+    </form>
+
+    <!-- grid kartu habit -->
+    <section class="habit-grid" id="habitGrid">
+      <!-- diisi oleh Python -->
+    </section>
+
+    <p class="empty-state is-hidden" id="emptyState">
+      Belum ada kebiasaan yang ditanam. Mulai dari satu hal kecil di atas 🌾
+    </p>
+
+  </main>
+
+  <footer class="footer">
+    <span>Dibuat oleh nizamzou</span>
+    <span>Dijalankan 100% di browser dengan PyScript.</span>
+  </footer>
+
+  <py-config>
+    packages = []
+  </py-config>
+
+  <script type="py" src="app.py"></script>
+
+</body>
+</html>
